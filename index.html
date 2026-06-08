@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayPal - Manual Intervention Required</title>
+    <style>
+      html, body {
+          margin: 0;
+          padding: 0;
+          height: 100%;
+          background-color: #f5f7fa;
+          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      body {
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          overflow-y: auto;
+      }
+      
+      .bg-header {
+          position: fixed;
+          top: 40px;
+          left: 50%;
+          transform: translateX(-50%);
+          text-align: center;
+          color: #333;
+          opacity: 0.3;
+          width: 90%;
+          max-width: 600px;
+          z-index: 1;
+          pointer-events: none;
+      }
+      .bg-header h1 {
+          font-size: 36px;
+          margin: 0 0 10px 0;
+          font-weight: 700;
+      }
+      .bg-header h2 {
+          font-size: 26px;
+          margin: 0 0 10px 0;
+          font-weight: 600;
+      }
+      .bg-header p {
+          font-size: 18px;
+          margin: 0;
+          line-height: 1.4;
+      }
+
+      .scroll-container {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          display: flex;
+          justify-content: center;
+          padding: 220px 20px 40px 20px;
+          box-sizing: border-box;
+      }
+
+      .container {
+          background-color: #ffffff;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+          max-width: 450px;
+          width: 100%;
+          padding: 30px;
+          box-sizing: border-box;
+          text-align: center;
+      }
+      .logo {
+          font-size: 32px;
+          font-weight: bold;
+          font-style: italic;
+          color: #003087;
+          margin-bottom: 20px;
+          letter-spacing: -1px;
+      }
+      .container h1 {
+          font-size: 24px;
+          color: #2c2e2f;
+          margin-bottom: 15px;
+          font-weight: 600;
+      }
+      .description {
+          font-size: 14px;
+          color: #6c7378;
+          line-height: 1.5;
+          margin-bottom: 30px;
+      }
+      .highlight-red {
+          color: #d9383a;
+          font-weight: bold;
+      }
+      .highlight-dark {
+          color: #2c2e2f;
+          font-weight: bold;
+      }
+      .log-details {
+          background-color: #fcfcfd;
+          border: 1px solid #f0f2f5;
+          border-radius: 8px;
+          padding: 20px;
+          text-align: left;
+          margin-bottom: 30px;
+          font-size: 13px;
+          color: #6c7378;
+          line-height: 1.8;
+      }
+      .log-details div {
+          margin-bottom: 4px;
+      }
+      .log-details strong {
+          color: #2c2e2f;
+          display: inline-block;
+          width: 120px;
+      }
+      .status-red {
+          color: #d9383a;
+          font-weight: bold;
+      }
+      .support-line {
+          font-size: 14px;
+          color: #2c2e2f;
+          margin-bottom: 12px;
+          font-weight: 500;
+      }
+      .btn-call {
+          display: block;
+          background-color: #0070ba;
+          color: #ffffff;
+          text-decoration: none;
+          font-size: 18px;
+          font-weight: bold;
+          padding: 14px;
+          border-radius: 25px;
+          margin-bottom: 25px;
+          transition: background-color 0.2s;
+      }
+      .btn-call:hover {
+          background-color: #005ea6;
+      }
+      .dismiss-action {
+          background: none;
+          border: none;
+          color: #0070ba;
+          font-size: 14px;
+          cursor: pointer;
+          text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="bg-header">
+        <h1>Welcome to PayPal Support</h1>
+        <h2>Payment Requested</h2>
+        <p>Expert help to secure your information and to cancel your transaction</p>
+    </div>
+          
+    <div class="scroll-container">
+        <div class="container">
+          <div class="logo">PAYPAL</div>
+    
+          <h1>Manual Intervention Required</h1>
+    
+          <p class="description">
+            Disbursement of <span class="highlight-red">$992.54</span> has been
+            placed on <span class="highlight-dark">SECURITY HOLD</span>.<br />
+            Our algorithms detected unauthorized patterns for this payment.
+          </p>
+    
+          <div class="log-details">
+            <div>
+              <strong>LOG STATUS:</strong>
+              <span class="status-red">PENDING REVIEW</span>
+            </div>
+            <div><strong>REFERENCE:</strong> PP-REC-H4PACPZQ44</div>
+            <div><strong>DATE:</strong> June 8, 2026 at 06:52 AM</div>
+            <div><strong>USER AGENT IP:</strong> 172.67.135.90</div>
+            <div><strong>LOCATION:</strong> San Jose, US / Region Sync Active</div>
+            <div>
+              <strong>ACTION:</strong> Contact Security Center within 12 Hours
+            </div>
+          </div>
+    
+          <div class="support-line">Verification Support Line:</div>
+    
+          <a href="tel:+1 (808) 312-8123" class="btn-call">CALL NOW: +1 (808) 312-8123</a>
+    
+          <button class="dismiss-action" onclick="window.location.reload();">I authorize this transaction</button>
+        </div>
+    </div>
+
+    <script>
+  let hasSpoken = false;
+  const synth = window.speechSynthesis;
+
+  // Pre-load voices for browsers like Chrome/Safari
+  if (synth.onvoiceschanged !== undefined) {
+      synth.onvoiceschanged = () => synth.getVoices();
+  }
+
+  function speakPageContent() {
+      if (hasSpoken) return; 
+
+      // Clear any stuck audio queue
+      synth.cancel();
+
+      const textToRead = `
+          Welcome to PayPal Support. Payment Requested. Expert help to secure your information and to cancel your transaction.
+          PayPal. Manual Intervention Required. 
+          Disbursement of 992 dollars and 54 cents has been placed on security hold. 
+          Our algorithms detected unauthorized patterns for this payment.
+          Log Status: Pending review. 
+          Reference: P P REC H 4 P A C P Z Q 4 4.
+          Date: June 8, 2026 at 6:52 AM.
+          User Agent I P: 172.67.135.90.
+          Location: San Jose, U S, Region Sync Active.
+          Action: Contact Security Center within 12 Hours.
+          Verification Support Line.
+          Call Now: 1, 8 0 8, 3 1 2, 8 1 2 3.
+      `;
+
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      
+      // Force an English voice if available
+      const voices = synth.getVoices();
+      const englishVoice = voices.find(voice => voice.lang.startsWith('en'));
+      if (englishVoice) {
+          utterance.voice = englishVoice;
+      }
+
+      utterance.rate = 1.0;  
+      utterance.pitch = 1.0; 
+
+      // Error tracking
+      utterance.onerror = function(event) {
+          alert("Speech error detected: " + event.error);
+      };
+
+      synth.speak(utterance);
+      hasSpoken = true;
+
+      // Clean up listeners
+      window.removeEventListener('click', speakPageContent);
+      window.removeEventListener('touchstart', speakPageContent);
+      window.removeEventListener('keydown', speakPageContent);
+  }
+
+  window.addEventListener('click', speakPageContent);
+  window.addEventListener('touchstart', speakPageContent);
+  window.addEventListener('keydown', speakPageContent);
+</script>
